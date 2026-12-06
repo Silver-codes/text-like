@@ -22,7 +22,8 @@ from spells import (
     TELEKINESIS,
     Spell,
 )
-from weapons import FISTS, WEAPON_ATTACK_MESSAGES
+from upgrades.plus_stat_upgrade import ARMOR_BOOST1, ARMOR_BOOST2, EVASION_BOOST1, HEALTH_BOOST2, MANA_BOOST3, STAMINA_BOOST2
+from weapons import FISTS, SHIV, WEAPON_ATTACK_MESSAGES
 
 
 class Player:
@@ -271,9 +272,13 @@ class Player:
         # Resets all state effects
         self.state_effects = self.state_effects = {effect: [0, 0] for effect in EFFECT_TYPES}
 
-    def revive(self): #TODO what happens when player dies (restore stats, choose what to keep etc.)
-
-        pass
+    def revive(self, kept_upgrade): #TODO what happens when player dies (restore stats, choose what to keep etc.)
+        self.upgrades_permanent.append(kept_upgrade)
+        New_player = Player()
+        for upgrade in self.upgrades_permanent:
+            upgrade.apply(New_player)
+            New_player.upgrades_permanent.append(upgrade)
+        return New_player
 
     def print_stats(self): #For debugging - prints out all stats
         print(f"Name: {self.name}")
@@ -315,8 +320,18 @@ class Player:
         print([upgrade.name for upgrade in self.upgrades])
         print("Upgrades permanent:")
         print([upgrade.name for upgrade in self.upgrades_permanent])
+        print("==============================")
 
 
 if __name__ == "__main__":
     player = Player()
+    ARMOR_BOOST1.pick_up(player)
+    ARMOR_BOOST2.pick_up(player)
+    EVASION_BOOST1.pick_up(player)
+    STAMINA_BOOST2.pick_up(player)
+    HEALTH_BOOST2.pick_up(player)
+    SHIV.pick_up(player)
+    player.upgrades_permanent.append(MANA_BOOST3)
+    player.print_stats()
+    player = player.revive(HEALTH_BOOST2)
     player.print_stats()
