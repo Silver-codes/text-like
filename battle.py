@@ -160,6 +160,8 @@ def battle(player, enemy, stage: list[int,int]):
     else:
         cast_menu.append(Choice("Back", data = "back"))
 
+    #Enemy intro
+    enemy.intro_sequence()
 
     # Main Battle lopp
     try:
@@ -187,6 +189,7 @@ def battle(player, enemy, stage: list[int,int]):
                                         Choice('No', data="no")],
                                             settings=PromptSettings(mandatory=False))
                     if confirm.value.data == "yes":
+                        player.health = 0
                         break
                     elif confirm.value.data == "no":
                         continue

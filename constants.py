@@ -58,6 +58,15 @@ WON_BATTLE_MESSAGES = [
     "You bested {name}."
 ]
 
+REVIVE_MESSAGES = [
+    "You woke up again.\nYour head is pounding.\nYou will never get used to this pain.",
+    "How could you lose again?\nYou open your eyes.\nYou are lying in the same dark room again.\n1st floor.\nSquare one.\nAgain.",
+    "Ah shit, here we go again.",
+    "No rest for the wicked.",
+    "You wake up at the beginning again.\nDo you really have to do it all again?",
+    "Back at the beginning.\nYou got so far this time.\nWas it all for nothing?\n...\nI bet that freak Unit-7 Null will be here again.",
+]
+
 CREEPY_MESSAGE_CHANCE = 0.002
 CREEPY_MESSAGES = [
     "the camera is watching",

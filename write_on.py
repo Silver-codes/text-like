@@ -4,6 +4,7 @@ import time
 from contextlib import contextmanager
 
 from rich.console import Console
+from rich.text import Text
 
 console = Console()
 
@@ -55,30 +56,33 @@ def flush_input(): #Discard any keys pressed but not yet read
 
 #Writes text char by char on screen
 def write_on(text: str, speed: float, color):
+    rich_text = Text.from_markup(text, style=color or "")
     with instant_keys():
-        for i, char in enumerate(text):
+        for i in range(len(rich_text)):
             if key_pressed():
-                console.print(text[i:], end="", style=color)  # print the rest at once
-                time.sleep(speed * 3) # makes the sleep longer if writing on is skipped
+                console.print(rich_text[i:], end="")  # print the rest at once
+                time.sleep(speed * 3)
                 break
-            console.print(char, end="", style=color)
+            console.print(rich_text[i:i + 1], end="")
             time.sleep(speed)
     console.print()
     time.sleep(speed * 8)
     flush_input()
 
-#Writes text word by word on screen
+# Writes text word by word on screen
 def write_on_by_word(text: str, speed: float, color):
+    rich_text = Text.from_markup(text, style=color or "")
+    plain = rich_text.plain
     with instant_keys():
         char_count = 0
-        for i, char in enumerate(text):
-            console.print(char, end="", style=color)
+        for i, char in enumerate(plain):
+            console.print(rich_text[i:i + 1], end="")
             if char != " ":
                 char_count += 1
                 continue
             if key_pressed():
-                console.print(text[i + 1:], end="", style=color)  # rest at once
-                time.sleep(speed * 3) # makes the sleep longer if writing on is skipped
+                console.print(rich_text[i + 1:], end="")  # rest at once
+                time.sleep(speed * 3)
                 break
             time.sleep(speed * char_count * 1.5)  # delay before the next word
             char_count = 0

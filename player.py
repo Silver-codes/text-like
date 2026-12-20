@@ -22,11 +22,20 @@ from spells import (
     TELEKINESIS,
     Spell,
 )
-from upgrades.plus_stat_upgrade import ARMOR_BOOST1, ARMOR_BOOST2, EVASION_BOOST1, HEALTH_BOOST2, MANA_BOOST3, STAMINA_BOOST2
+from upgrades.plus_stat_upgrade import (
+    ARMOR_BOOST1,
+    ARMOR_BOOST2,
+    EVASION_BOOST1,
+    HEALTH_BOOST2,
+    MANA_BOOST3,
+    STAMINA_BOOST2,
+)
 from weapons import FISTS, SHIV, WEAPON_ATTACK_MESSAGES
 
 
 class Player:
+    revivals: int = 0
+
     def __init__(self) -> None:
         self.name = "Player"
 
@@ -42,7 +51,7 @@ class Player:
         self.stamina_regen = 1
 
         self.magic_power = 1 # is multiplied by
-        self.spells: list[Spell] = [SPARK, POISON_DART, TELEKINESIS]
+        self.spells: list[Spell] = []
         self.__mana = 25
         self.mana_max = 25
         self.mana_regen = 1
@@ -69,11 +78,7 @@ class Player:
         self.state_effects = self.state_effects = {effect: [0, 0] for effect in EFFECT_TYPES} # shows state effects - [dmg, num_rounds_left]
         # for defend its [0, num_rounds left], dmg reduced by defend set in self.defend_armor
 
-        self.items = {
-            HEALTH_SYRINGE : 1,
-            STAMINA_CARTRIDGE : 1,
-            MANA_NANOBOTS : 1
-        }
+        self.items = {}
 
         self.upgrades = []
         self.upgrades_permanent = []
@@ -273,15 +278,20 @@ class Player:
         self.state_effects = self.state_effects = {effect: [0, 0] for effect in EFFECT_TYPES}
 
     def revive(self, kept_upgrade): #TODO what happens when player dies (restore stats, choose what to keep etc.)
-        self.upgrades_permanent.append(kept_upgrade)
+        if kept_upgrade != None:
+            self.upgrades_permanent.append(kept_upgrade)
         New_player = Player()
-        for upgrade in self.upgrades_permanent:
-            upgrade.apply(New_player)
-            New_player.upgrades_permanent.append(upgrade)
+        Player.revivals += 1
+        if self.upgrades_permanent != []:
+            for upgrade in self.upgrades_permanent:
+                upgrade.apply(New_player)
+                New_player.upgrades_permanent.append(upgrade)
         return New_player
 
     def print_stats(self): #For debugging - prints out all stats
         print(f"Name: {self.name}")
+        print()
+        print(f"Revivals: {self.revivals}")
         print()
         print(f"Health: {self.health}")
         print(f"Health percentage: {self.health_percentage}%")

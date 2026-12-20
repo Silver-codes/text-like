@@ -239,9 +239,11 @@ class Enemy:
         if self.num_defeated != 0:
             chosen_line_num = random.randint(1, len(self.intro_sequence_texts) - 1)
             write_on(self.intro_sequence_texts[chosen_line_num], TEXT_SPEED_MEDIUM, None)
+            print()
             input(">> PRESS [ENTER] TO CHALLENGE ENEMY <<")
         elif self.num_defeated == 0:
             write_on(self.intro_sequence_texts[0], TEXT_SPEED_MEDIUM, None)
+            print()
             input(">> PRESS [ENTER] TO FIGHT <<")
 
     def on_defeated(self):
