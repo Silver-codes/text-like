@@ -49,7 +49,7 @@ def card_roulette(player: Player, stage: list[int]):
     while True:
         clear_screen()
         console = Console()
-        table = Table(title="Choose wisely", box= None, safe_box=True, padding=(0,8), expand= True, title_justify="center")
+        table = Table(title=f"[default][| Level {stage[0]} | Encounter {stage[1]} |][/default]\n\nThree cards raise from the ground. Choose wisely.", box= None, safe_box=True, padding=(0,8), expand= True, title_justify="center")
         table.add_column(justify="center", style=card1.card_color, header_style=card1.card_color, ratio=1)
 
         table.add_column(justify="center", style=card2.card_color, header_style=card2.card_color, ratio=1)

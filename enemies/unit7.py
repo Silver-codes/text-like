@@ -1,4 +1,7 @@
 ####################   1 Unit 7-Null   ####################
+# Unit 7-Null. Nothing organic is left, not even a brain; it’s just a combat chassis still wearing the dead inmate’s ID tag.
+# The guards send it in to test newcomers because no one mourns a machine that breaks.
+
 
 from constants import EFFECT_TYPES
 from enemies.base_enemy import Enemy
