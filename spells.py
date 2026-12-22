@@ -17,6 +17,11 @@ class Spell:
         player.spells.append(self)
         return f"You obtained a spell - {self.name}\nYour spells are now:\n{", ".join(spell.name for spell in player.spells)}"
 
+ECHO_STOMP = Spell(
+    "Stomp",
+    "Echo stomps on you.",
+    7, 10, "normal", 0, 0)
+
 ### Spells - level 1 ###
 
 SPARK = Spell(
@@ -117,3 +122,6 @@ SPELL_CAST_MESSAGES_PLAYER = {
     ]
 
 }
+
+
+### Spells - Echo ###

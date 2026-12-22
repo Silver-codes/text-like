@@ -22,6 +22,8 @@ from constants import (
     WON_BATTLE_MESSAGES,
 )
 from enemies import EnemyUnit7
+from enemies.base_enemy import Enemy
+from enemies.echo import EnemyEcho
 from player import Player
 
 
@@ -299,6 +301,6 @@ if __name__ == "__main__":
     from enemies import EnemyUnit7
     from player import Player
     player = Player()
-    enemy = EnemyUnit7()
+    enemy = EnemyEcho()
     stage = [1,1]
     battle(player, enemy, stage)

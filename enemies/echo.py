@@ -3,13 +3,14 @@
 # It mutters half-sentences about a daughter and a court date, and sometimes hesitates mid-swing as if trying to remember
 # why it’s fighting.
 
+import random
 
 from constants import EFFECT_TYPES
 from enemies.base_enemy import Enemy
-from spells import SPARK, Spell
+from spells import ECHO_STOMP, SPARK, Spell
 
 
-class Echo(Enemy):
+class EnemyEcho(Enemy):
     name = "Echo"
     revivals = 987367281
     num_defeated = 0
@@ -20,11 +21,11 @@ class Echo(Enemy):
     attack_power = 4
     attack_stamina_cost = 5
 
-    stamina_max = 15
-    stamina_regen = 1
+    stamina_max = 25
+    stamina_regen = 5
 
-    mana_max = 20
-    mana_regen = 3
+    mana_max = 10
+    mana_regen = 2
     magic_power = 1.1 #is multiplied
 
     evasion = 0.003
@@ -40,13 +41,13 @@ class Echo(Enemy):
         self.defend_armor_active = 0
         self.is_stunned = False
 
-        self.spells: list[Spell] = [SPARK] # TODO continue from here
+        self.spells: list[Spell] = [ECHO_STOMP]
 
         self.vulnerability = {
             "normal" : 1.0,
             "fire" : 1.0,
-            "ice" : 1.0,
-            "electric" : 1.6,
+            "ice" : 1.2,
+            "electric" : 1.8,
             "bleed" : 0.3,
             "poison" : 0.3,
             "stun" : 1
@@ -57,36 +58,36 @@ class Echo(Enemy):
         self.actions = ["attack", "cast_spell", "defend", "rest"]
         self.action_weights = { #IMPORTANT - defines enemy behaviour, can't use 0
             "attack" : 10,
-            "cast_spell" : 4,
+            "cast_spell" : 2,
             "defend" : 2,
             "rest" : 1
         }
 
         self.attack_messages = [
-            "Unit 7-Null slashes you for {damage} dmg.",
-            "Unit 7-Null falls onto you for {damage} dmg.",
-            "Unit 7-Null throws a rock at you for {damage} dmg."
+            "Echo slashes you for {damage} dmg.",
+            "Echo lunges towards you and hits you for {damage} dmg.",
+            "Echo punches you for {damage} dmg."
         ]
 
         self.defend_messages = [
-            "Unit 7-Null braces for impact. +{stamina} stamina, +{mana} energy.",
-            "Unit 7-Null curls in a ball. +{stamina} stamina, +{mana} energy.",
-            "Unit 7-Null covers. +{stamina} stamina, +{mana} energy."
+            "Echo braces for impact. +{stamina} stamina, +{mana} energy.",
+            "Echo prepares for your attack. +{stamina} stamina, +{mana} energy.",
+            """Echo covers its "face". +{stamina} stamina, +{mana} energy."""
         ]
 
         self.rest_messages = [
-            "Unit 7-Null is out of power. +{stamina} stamina, +{mana} energy.",
-            "Unit 7-Null is regaining power. +{stamina} stamina, +{mana} energy.",
-            "Unit 7-Null needs maintenance. +{stamina} stamina, +{mana} energy."
+            "Echo is recharging. +{stamina} stamina, +{mana} energy.",
+            "Echo is regaining power. +{stamina} stamina, +{mana} energy.",
+            "Echo regrets its past life. +{stamina} stamina, +{mana} energy."
         ]
 
         self.evade_messages = [
-            "Unit 7-Null trips and avoids your attack.",
-            "Unit 7-Null twitches and accidentally avoids your attack.",
-            "Unit 7-Null's spastic movement causes you to miss."
+            "Echo steps aside and avoids your attack.",
+            "Echo avoids your attack",
+            "Echo reacts in time and avoids your attack."
         ]
 
-        self.intro_sequence_texts = [
+        self.intro_sequence_texts = [ #TODO intro sequences
             """
 You hear robotic movement somewhere in the darkness ahead of you. Slow clunky irregular steps,
 wiring sounds, small electro-motors steadily closing in on your location.\n
@@ -109,3 +110,21 @@ f"{self.name} appears again. Who keeps putting it back together?",
 "Unit 7-Null emerges. [bold red]I'll make goddamn sure you won't get back up again![/bold red]",
 "Seeing Unit 7-Null again your blood starts to boil. [bold red]You're not getting back up this time![/bold red]",
         ]
+
+        self.hesitate_messages = [
+            """Echo stops halfway through its swing. "She didn't deserve..." """,
+            """Echo hesitates, giving you a chance to avoid the attack. "The court date was..." """,
+            """Echo doesn't finish its attack. "...but the judge ruled..." """,
+            """It stops halfway through its attack. "My daughter was..." """,
+            """Echo doesn't finish its attack. "... wrongfully accused." """
+        ]
+
+    def attack(self, player):
+        self.stamina -= self.attack_stamina_cost
+        chance_to_hesitate = random.random()
+        if chance_to_hesitate < 0.25: # Echo has a 25% chance to hesitate and not connect with his attacks.
+            message = random.choice(self.hesitate_messages)
+            return message
+        actual_damage = player.take_damage(self.attack_power)
+        message = random.choice(self.attack_messages).format(damage=actual_damage)
+        return message
